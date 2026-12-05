@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation des bases de l'électrotechnique</title>
+<style>
+:root {
+  --blue:#174a78;
+  --light:#edf4fa;
+  --green:#16834b;
+  --red:#c43d3d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#f2f5f8;
+  color:#202b38;
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--blue);
+  color:white;
+  padding:28px 18px;
+  text-align:center;
+}
+header h1 {margin:0 0 8px;font-size:25px}
+header p {margin:0;opacity:.9}
+main {
+  max-width:760px;
+  margin:28px auto;
+  padding:0 15px 35px;
+}
+.panel {
+  background:white;
+  border-radius:14px;
+  padding:25px;
+  box-shadow:0 3px 14px #0000000c;
+}
+.hidden {display:none!important}
+h2 {color:var(--blue)}
+input[type=text] {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5df;
+  border-radius:8px;
+  font-size:16px;
+  margin:8px 0 18px;
+}
+button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:13px 22px;
+  font-size:16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:disabled {opacity:.4;cursor:not-allowed}
+button.secondary {background:#667788}
+.progress {
+  height:9px;
+  background:#e4eaf0;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 25px;
+}
+#bar {height:100%;width:0;background:#299b69;transition:width .2s}
+.meta {color:#687789;font-size:14px}
+.option {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px;
+  border:1px solid #dce3e9;
+  border-radius:9px;
+  margin:10px 0;
+  cursor:pointer;
+  line-height:1.45;
+}
+.option:has(input:checked) {
+  border-color:var(--blue);
+  background:var(--light);
+}
+.option input {margin-top:3px;accent-color:var(--blue)}
+.actions {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:25px;
+}
+.result {
+  text-align:center;
+  padding:20px;
+  background:var(--light);
+  border-radius:12px;
+}
+.score {font-size:48px;font-weight:bold;color:var(--blue)}
+.correction {
+  border:1px solid #dce3e9;
+  border-radius:10px;
+  padding:15px;
+  margin:13px 0;
+}
+.good {color:var(--green);font-weight:bold}
+.bad {color:var(--red);font-weight:bold}
+.explanation {color:#455363;line-height:1.5}
+footer {text-align:center;color:#718096;font-size:12px;margin:20px}
+@media(max-width:500px) {
+  .panel {padding:18px}
+  header h1 {font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Évaluation des bases de l'électrotechnique</h1>
+  <p>Questionnaire de connaissances – Niveau 1</p>
+</header>
+
+<main>
+<section id="welcome" class="panel">
+  <h2>Bienvenue !</h2>
+  <p>Ce questionnaire comporte 20 questions sur les bases de l'électrotechnique.</p>
+  <p>Répondez à toutes les questions. Votre correction et votre note seront affichées uniquement à la fin.</p>
+  <p><strong>Durée indicative :</strong> 15 à 20 minutes</p>
+  <p><strong>Notation :</strong> sur 20 points</p>
+  <label for="participant"><strong>Nom et prénom</strong></label>
+  <input id="participant" type="text" placeholder="Saisissez votre nom et prénom" autocomplete="name">
+  <button onclick="startQuiz()">Commencer le questionnaire</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="meta" id="counter"></div>
+  <div class="progress"><div id="bar"></div></div>
+  <h2 id="question"></h2>
+  <p class="meta" id="instruction"></p>
+  <div id="options"></div>
+  <div class="actions">
+    <button class="secondary" id="previous" onclick="move(-1)">Précédent</button>
+    <button id="next" onclick="move(1)">Suivant</button>
+  </div>
+</section>
+
+<section id="results" class="panel hidden">
+  <h2>Résultat de l'évaluation</h2>
+  <p id="student"></p>
+  <div class="result">
+    <div class="score" id="score"></div>
+    <div id="appreciation"></div>
+  </div>
+  <h2>Correction détaillée</h2>
+  <p>Retrouvez ci-dessous les réponses attendues et les explications.</p>
+  <div id="corrections"></div>
+  <button onclick="restart()">Recommencer le questionnaire</button>
+</section>
+<footer>Évaluation pédagogique – Bases de l'électrotechnique</footer>
+</main>
+
+<script>
+const questions = [
+{
+ q:"Quelle est l'unité de mesure de la tension électrique ?",
+ o:["Le volt (V)","L'ampère (A)","L'ohm (Ω)","Le watt (W)"],
+ a:[0], e:"Le volt (V) est l'unité de mesure de la tension électrique."
+},
+{
+ q:"Quelle est l'unité de mesure de l'intensité du courant électrique ?",
+ o:["Le volt (V)","L'ampère (A)","L'ohm (Ω)","Le watt (W)"],
+ a:[1], e:"L'ampère (A) est l'unité de mesure de l'intensité électrique."
+},
+{
+ q:"Que représente la résistance électrique ?",
+ o:["L'opposition au passage du courant électrique","La quantité d'énergie consommée chaque seconde","La différence de potentiel entre deux points","La quantité de courant qui circule dans un circuit"],
+ a:[0], e:"La résistance s'oppose au passage du courant. Elle se mesure en ohms (Ω)."
+},
+{
+ q:"Un circuit possède une tension de 24 V et une résistance de 8 Ω. Quelle est l'intensité du courant ?",
+ o:["2 A","3 A","8 A","192 A"],
+ a:[1], e:"Loi d'Ohm : I = U / R = 24 / 8 = 3 A."
+},
+{
+ q:"Quelle formule permet de calculer la puissance électrique en courant continu ?",
+ o:["P = U / I","P = R × I","P = U × I","P = U + I"],
+ a:[2], e:"La puissance électrique se calcule avec P = U × I, en watts."
+},
+{
+ q:"Un récepteur fonctionne sous une tension de 230 V et consomme 2 A. Quelle est sa puissance électrique ?",
+ o:["115 W","232 W","460 W","2 300 W"],
+ a:[2], e:"P = U × I = 230 × 2 = 460 W."
+},
+{
+ q:"Dans un montage électrique en série, comment se comporte l'intensité du courant ?",
+ o:["Elle est identique en tout point du circuit.","Elle est divisée entre chaque récepteur.","Elle est toujours nulle après le premier récepteur.","Elle augmente après chaque récepteur."],
+ a:[0], e:"Dans un circuit en série, le courant dispose d'un seul chemin : l'intensité est identique partout."
+},
+{
+ q:"Dans un montage électrique en parallèle (dérivation), quelle grandeur est identique aux bornes de chaque branche ?",
+ o:["L'intensité","La résistance","La puissance","La tension"],
+ a:[3], e:"Dans un montage en parallèle, la tension est identique aux bornes de chaque branche."
+},
+{
+ q:"Dans un circuit électrique en série, si un récepteur est coupé ou déconnecté, le courant ne peut plus circuler dans le circuit complet. Cette affirmation est-elle vraie ou fausse ?",
+ o:["Vrai","Faux"],
+ a:[0], e:"Vrai : une coupure ouvre le seul chemin disponible pour le courant."
+},
+{
+ q:"Comment doit-on brancher un voltmètre pour mesurer la tension aux bornes d'un récepteur ?",
+ o:["En série avec le récepteur.","En parallèle aux bornes du récepteur.","À la terre uniquement.","À la sortie de l'alimentation uniquement."],
+ a:[1], e:"Le voltmètre se branche en parallèle aux bornes du récepteur."
+},
+{
+ q:"Comment doit-on brancher un ampèremètre pour mesurer l'intensité traversant un récepteur ?",
+ o:["En parallèle.","Entre la terre et le neutre.","En série.","Sans aucun branchement."],
+ a:[2], e:"L'ampèremètre se branche en série pour être traversé par le courant mesuré."
+},
+{
+ q:"Un ohmmètre peut être utilisé pour mesurer la résistance d'un composant alors que celui-ci est alimenté électriquement. Cette affirmation est-elle vraie ou fausse ?",
+ o:["Vrai","Faux"],
+ a:[1], e:"Faux : une mesure de résistance doit être réalisée hors tension, après vérification de l'absence de tension."
+},
+{
+ q:"Quel est le principal avantage d'une pince ampèremétrique ?",
+ o:["Mesurer une intensité sans ouvrir le circuit.","Mesurer directement la résistance d'un moteur en fonctionnement.","Mesurer uniquement la tension d'alimentation.","Remplacer systématiquement tous les appareils de mesure."],
+ a:[0], e:"La pince mesure le courant sans ouvrir le circuit. Elle entoure normalement un seul conducteur."
+},
+{
+ q:"Quel est le principe de fonctionnement d'un électroaimant ?",
+ o:["Un aimant permanent qui chauffe.","Une bobine parcourue par un courant qui crée un champ magnétique.","Une résistance qui produit uniquement de la chaleur.","Deux fils qui produisent une tension sans alimentation."],
+ a:[1], e:"Le courant qui traverse une bobine crée un champ magnétique."
+},
+{
+ q:"Quelles affirmations concernant un électroaimant sont exactes ? (Plusieurs réponses possibles)",
+ o:["Il peut attirer une pièce métallique ferromagnétique.","Son champ magnétique dépend du courant qui traverse sa bobine.","Il fonctionne obligatoirement sans alimentation électrique.","Il peut perdre son magnétisme lorsque son alimentation est coupée."],
+ a:[0,1,3], e:"Un électroaimant alimenté crée un champ magnétique. Celui-ci dépend notamment du courant et disparaît généralement lorsque l'alimentation est coupée."
+},
+{
+ q:"Quel est le rôle principal d'un contacteur auxiliaire dans un circuit de commande ?",
+ o:["Alimenter directement un moteur de forte puissance.","Protéger le circuit contre les courts-circuits.","Réaliser des fonctions de commande, de signalisation ou d'interverrouillage.","Transformer une tension alternative en tension continue."],
+ a:[2], e:"Les contacts auxiliaires servent notamment à l'auto-maintien, à la signalisation et à l'interverrouillage."
+},
+{
+ q:"Quel est le rôle principal d'un contacteur moteur ?",
+ o:["Mesurer l'intensité du moteur.","Établir ou interrompre l'alimentation électrique d'un moteur.","Mesurer la résistance d'isolement du moteur.","Régler automatiquement la vitesse du moteur."],
+ a:[1], e:"Le contacteur moteur permet d'établir ou de couper à distance l'alimentation du moteur."
+},
+{
+ q:"Que se passe-t-il lorsqu'on alimente la bobine d'un contacteur ?",
+ o:["Les contacts changent automatiquement d'état.","Le moteur est obligatoirement détruit.","La résistance de tous les contacts devient nulle.","La tension du réseau est systématiquement augmentée."],
+ a:[0], e:"La bobine crée un champ magnétique qui déplace l'armature et modifie l'état des contacts."
+},
+{
+ q:"Parmi les propositions suivantes, lesquelles décrivent correctement les appareils de mesure ? (Plusieurs réponses possibles)",
+ o:["Le voltmètre mesure une tension.","L'ampèremètre mesure une intensité.","L'ohmmètre mesure une résistance hors tension.","La pince ampèremétrique doit obligatoirement entourer plusieurs conducteurs de phases différents."],
+ a:[0,1,2], e:"Le voltmètre mesure la tension, l'ampèremètre l'intensité et l'ohmmètre la résistance hors tension. La pince entoure généralement un seul conducteur."
+},
+{
+ q:"Un moteur triphasé est commandé par un contacteur moteur. Quel élément permet généralement de protéger le moteur contre les surcharges ?",
+ o:["Un bouton-poussoir.","Un contact auxiliaire.","Un relais thermique.","Un voyant lumineux."],
+ a:[2], e:"Le relais thermique détecte les surcharges prolongées et commande l'ouverture du circuit de commande du contacteur."
+}
+];
+
+let current=0;
+let answers=questions.map(()=>[]);
+let name="";
+
+function startQuiz(){
+ name=document.getElementById("participant").value.trim();
+ if(!name){alert("Merci de renseigner votre nom et prénom.");return;}
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ render();
+}
+
+function render(){
+ const q=questions[current];
+ document.getElementById("counter").textContent=
+ "Question "+(current+1)+" / 20";
+ document.getElementById("bar").style.width=
+ ((current+1)/20*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("instruction").textContent=
+ q.a.length>1 ? "Plusieurs réponses possibles – sélectionnez toutes les bonnes réponses." :
+ "Sélectionnez une seule réponse.";
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,i)=>{
+ const label=document.createElement("label");
+ label.className="option";
+ const input=document.createElement("input");
+ input.type=q.a.length>1?"checkbox":"radio";
+ input.name="answer";
+ input.value=i;
+ input.checked=answers[current].includes(i);
+ input.addEventListener("change",()=>{
+ if(input.type==="radio") answers[current]=[i];
+ else if(input.checked) answers[current].push(i);
+ else answers[current]=answers[current].filter(x=>x!==i);
+ });
+ const span=document.createElement("span");
+ span.textContent=String.fromCharCode(65+i)+" – "+option;
+ label.append(input,span);
+ box.append(label);
+ });
+ document.getElementById("previous").disabled=current===0;
+ document.getElementById("next").textContent=
+ current===19?"Terminer et afficher mon résultat":"Suivant";
+}
+
+function move(direction){
+ if(direction===1 && answers[current].length===0){
+ alert("Merci de sélectionner au moins une réponse.");
+ return;
+ }
+ if(direction===-1){
+ current--;
+ render();
+ return;
+ }
+ if(current<19){
+ current++;
+ render();
+ } else {
+ finish();
+ }
+}
+
+function finish(){
+ let score=0;
+ questions.forEach((q,i)=>{
+ const selected=[...answers[i]].sort((a,b)=>a-b);
+ const correct=[...q.a].sort((a,b)=>a-b);
+ if(selected.length===correct.length &&
+ selected.every((v,j)=>v===correct[j])) score++;
+ });
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("results").classList.remove("hidden");
+ document.getElementById("student").textContent="Participant : "+name;
+ document.getElementById("score").textContent=score+" / 20";
+ document.getElementById("appreciation").textContent=
+ score>=18?"Excellent résultat !":
+ score>=15?"Très bon résultat !":
+ score>=10?"Résultat satisfaisant. Des révisions sont conseillées.":
+ "Des révisions des bases de l'électrotechnique sont nécessaires.";
+ const box=document.getElementById("corrections");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+ const ok=q.a.length===answers[i].length &&
+ q.a.every(v=>answers[i].includes(v));
+ const div=document.createElement("div");
+ div.className="correction";
+ const title=document.createElement("strong");
+ title.textContent="Question "+(i+1)+" – ";
+ title.className=ok?"good":"bad";
+ const status=document.createElement("span");
+ status.textContent=ok?"Bonne réponse":"Réponse incorrecte ou incomplète";
+ const p=document.createElement("p");
+ p.textContent=q.q;
+ const answer=document.createElement("p");
+ answer.innerHTML="<strong>Réponse attendue :</strong> "+
+ q.a.map(v=>String.fromCharCode(65+v)+" – "+q.o[v]).join(" ; ");
+ const explanation=document.createElement("p");
+ explanation.className="explanation";
+ explanation.textContent=q.e;
+ div.append(title,status,p,answer,explanation);
+ box.append(div);
+ });
+ window.scrollTo(0,0);
+}
+
+function restart(){
+ current=0;
+ answers=questions.map(()=>[]);
+ name="";
+ document.getElementById("participant").value="";
+ document.getElementById("results").classList.add("hidden");
+ document.getElementById("welcome").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
