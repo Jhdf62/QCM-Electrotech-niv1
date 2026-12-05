@@ -586,68 +586,173 @@ const questions = [
 // Schémas électriques pédagogiques intégrés au fichier
 const diagrams = {
 
- series:`
- <svg viewBox="0 0 600 220" role="img" aria-label="Circuit électrique en série">
- <rect x="20" y="20" width="560" height="180" rx="12" fill="#fff" stroke="#d7e1eb"/>
- <g fill="none" stroke="#174a78" stroke-width="4" stroke-linecap="round">
- <path d="M80 105 H165 M245 105 H355 M435 105 H520 V165 H80 V105"/>
- </g>
- <rect x="165" y="75" width="80" height="60" rx="5" fill="#edf4fa" stroke="#174a78" stroke-width="3"/>
- <rect x="355" y="75" width="80" height="60" rx="5" fill="#edf4fa" stroke="#174a78" stroke-width="3"/>
- <g font-size="17" fill="#174a78" text-anchor="middle" font-weight="bold">
- <text x="205" y="110">R1</text>
- <text x="395" y="110">R2</text>
- <text x="300" y="45">Un seul chemin pour le courant</text>
- </g>
- <g stroke="#16834b" stroke-width="3" fill="none">
- <path d="M265 155 H330 M320 145 L330 155 L320 165"/>
- </g>
- <text x="300" y="187" font-size="15" fill="#16834b" text-anchor="middle">I identique dans tous les récepteurs</text>
- </svg>`,
+  // Question 7 : Circuit en série
+  series: `
+  <svg viewBox="0 0 600 220"
+       role="img"
+       aria-label="Schéma d'un circuit électrique">
 
- parallel:`
- <svg viewBox="0 0 600 260" role="img" aria-label="Circuit électrique en parallèle">
- <rect x="20" y="15" width="560" height="230" rx="12" fill="#fff" stroke="#d7e1eb"/>
- <g fill="none" stroke="#174a78" stroke-width="4" stroke-linecap="round">
- <path d="M95 65 H500 M95 195 H500 M95 65 V195 M500 65 V195"/>
- <path d="M260 65 V100 M260 160 V195 M410 65 V100 M410 160 V195"/>
- </g>
- <g fill="#edf4fa" stroke="#174a78" stroke-width="3">
- <rect x="220" y="100" width="80" height="60" rx="5"/>
- <rect x="370" y="100" width="80" height="60" rx="5"/>
- </g>
- <g fill="#174a78" font-size="18" font-weight="bold" text-anchor="middle">
- <text x="260" y="137">R1</text>
- <text x="410" y="137">R2</text>
- <text x="300" y="42">Même tension aux bornes de chaque branche</text>
- </g>
- <g fill="#16834b" font-size="15" text-anchor="middle">
- <text x="260" y="181">Branche 1</text>
- <text x="410" y="181">Branche 2</text>
- <text x="300" y="225">U = U1 = U2</text>
- </g>
- </svg>`,
+    <rect x="20" y="20" width="560" height="180"
+          rx="12" fill="#fff" stroke="#d7e1eb"/>
 
- electromagnet:`
- <svg viewBox="0 0 600 270" role="img" aria-label="Schéma d'un électroaimant">
- <rect x="20" y="12" width="560" height="245" rx="12" fill="#fff" stroke="#d7e1eb"/>
- <rect x="260" y="72" width="80" height="120" rx="8" fill="#8998a8"/>
- <g fill="none" stroke="#c66b22" stroke-width="7">
- <path d="M250 85 C205 85 205 105 250 105 C295 105 295 125 250 125 C205 125 205 145 250 145 C295 145 295 165 250 165 C205 165 205 185 250 185"/>
- <path d="M350 85 C395 85 395 105 350 105 C305 105 305 125 350 125 C395 125 395 145 350 145 C305 145 305 165 350 165 C395 165 395 185 350 185"/>
- </g>
- <g stroke="#174a78" stroke-width="3" fill="none">
- <path d="M180 65 C110 100 110 165 180 200"/>
- <path d="M420 65 C490 100 490 165 420 200"/>
- <path d="M160 75 L180 65 L175 88"/>
- <path d="M440 75 L420 65 L425 88"/>
- </g>
- <g fill="#174a78" font-size="17" text-anchor="middle">
- <text x="300" y="40" font-weight="bold">Électroaimant</text>
- <text x="300" y="230">Bobine alimentée → champ magnétique</text>
- </g>
- <text x="300" y="207" text-anchor="middle" font-size="13" fill="#fff">Noyau ferromagnétique</text>
- </svg>`
+    <!-- Fils électriques -->
+    <g fill="none" stroke="#174a78"
+       stroke-width="4" stroke-linecap="round">
+
+      <path d="M100 105 H190"/>
+      <path d="M270 105 H360"/>
+      <path d="M440 105 H500 V165 H100 V105"/>
+
+    </g>
+
+    <!-- Résistances -->
+    <g fill="#edf4fa" stroke="#174a78" stroke-width="3">
+      <rect x="190" y="75" width="80" height="60" rx="5"/>
+      <rect x="360" y="75" width="80" height="60" rx="5"/>
+    </g>
+
+    <!-- Désignations neutres -->
+    <g font-size="18" fill="#174a78"
+       text-anchor="middle" font-weight="bold">
+
+      <text x="230" y="110">R1</text>
+      <text x="400" y="110">R2</text>
+
+    </g>
+
+    <!-- Générateur -->
+    <g stroke="#16834b" stroke-width="4">
+      <path d="M100 85 V125"/>
+      <path d="M115 95 V115"/>
+    </g>
+
+    <text x="105" y="55" font-size="14"
+          fill="#526174" text-anchor="middle">
+      Source
+    </text>
+
+  </svg>`,
+
+  // Question 8 : Circuit en parallèle
+  parallel: `
+  <svg viewBox="0 0 600 260"
+       role="img"
+       aria-label="Schéma d'un circuit électrique">
+
+    <rect x="20" y="15" width="560" height="230"
+          rx="12" fill="#fff" stroke="#d7e1eb"/>
+
+    <!-- Conducteurs principaux -->
+    <g fill="none" stroke="#174a78"
+       stroke-width="4" stroke-linecap="round">
+
+      <path d="M100 65 H500"/>
+      <path d="M100 195 H500"/>
+
+      <!-- Première branche -->
+      <path d="M260 65 V100"/>
+      <path d="M260 160 V195"/>
+
+      <!-- Deuxième branche -->
+      <path d="M410 65 V100"/>
+      <path d="M410 160 V195"/>
+
+      <!-- Retours latéraux -->
+      <path d="M500 65 V195"/>
+      <path d="M100 65 V195"/>
+
+    </g>
+
+    <!-- Résistances -->
+    <g fill="#edf4fa" stroke="#174a78" stroke-width="3">
+      <rect x="220" y="100" width="80" height="60" rx="5"/>
+      <rect x="370" y="100" width="80" height="60" rx="5"/>
+    </g>
+
+    <!-- Désignations -->
+    <g fill="#174a78" font-size="18"
+       font-weight="bold" text-anchor="middle">
+
+      <text x="260" y="137">R1</text>
+      <text x="410" y="137">R2</text>
+
+    </g>
+
+    <!-- Générateur -->
+    <g stroke="#16834b" stroke-width="4">
+      <path d="M100 115 V145"/>
+      <path d="M115 120 V140"/>
+    </g>
+
+    <text x="105" y="42" font-size="14"
+          fill="#526174" text-anchor="middle">
+      Source
+    </text>
+
+  </svg>`,
+
+  // Question 14 : Électroaimant
+  electromagnet: `
+  <svg viewBox="0 0 600 270"
+       role="img"
+       aria-label="Illustration d'une bobine autour d'un noyau métallique">
+
+    <rect x="20" y="12" width="560" height="245"
+          rx="12" fill="#fff" stroke="#d7e1eb"/>
+
+    <!-- Noyau métallique -->
+    <rect x="260" y="72" width="80" height="120"
+          rx="5" fill="#8998a8"
+          stroke="#687789" stroke-width="2"/>
+
+    <!-- Bobinage -->
+    <g fill="none" stroke="#c66b22" stroke-width="7">
+
+      <path d="
+        M250 85
+        C205 85 205 105 250 105
+        C295 105 295 125 250 125
+        C205 125 205 145 250 145
+        C295 145 295 165 250 165
+        C205 165 205 185 250 185
+      "/>
+
+      <path d="
+        M350 85
+        C395 85 395 105 350 105
+        C305 105 305 125 350 125
+        C395 125 395 145 350 145
+        C305 145 305 165 350 165
+        C395 165 395 185 350 185
+      "/>
+
+    </g>
+
+    <!-- Connexions électriques -->
+    <g fill="none" stroke="#174a78"
+       stroke-width="3" stroke-linecap="round">
+
+      <path d="M250 85 H170 V210"/>
+      <path d="M350 85 H430 V210"/>
+
+    </g>
+
+    <!-- Bornes -->
+    <g fill="#fff" stroke="#174a78" stroke-width="3">
+      <circle cx="170" cy="210" r="6"/>
+      <circle cx="430" cy="210" r="6"/>
+    </g>
+
+    <!-- Désignations neutres -->
+    <g fill="#526174" font-size="15"
+       text-anchor="middle">
+
+      <text x="300" y="40">Bobine et noyau</text>
+      <text x="300" y="240">Ensemble électromagnétique</text>
+
+    </g>
+
+  </svg>`
 };
   let current = 0;
 let answers = questions.map(() => []);
