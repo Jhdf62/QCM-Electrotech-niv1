@@ -285,29 +285,28 @@ footer {
 
 <section id="theme-selection" class="panel hidden">
   <h2>Choisissez un thème ou un niveau</h2>
-  <p id="theme-notice" class="meta">Les thèmes spécialisés utilisent uniquement les questions disponibles dans la banque actuelle.</p>
 
   <fieldset class="theme-options">
     <legend><strong>Votre choix</strong></legend>
 
     <label class="option">
       <input type="radio" name="quiz-theme" value="basics" checked>
-      <span><strong>Connaissances de bases</strong> — toutes les questions existantes (<span id="count-basics"></span>).</span>
+      <span><strong>Connaissances de base</strong> (<span id="count-basics"></span>).</span>
     </label>
 
     <label class="option">
       <input type="radio" name="quiz-theme" value="apparatus">
-      <span><strong>Appareillages électriques</strong> — appareillages de commande et de protection (<span id="count-apparatus"></span>).</span>
+      <span><strong>Appareillages électriques</strong> (<span id="count-apparatus"></span>).</span>
     </label>
 
     <label class="option">
       <input type="radio" name="quiz-theme" value="schematics">
-      <span><strong>Lecture de schéma électrique</strong> — questions dédiées aux schémas électriques (<span id="count-schematics"></span> actuellement).</span>
+      <span><strong>Lecture de schéma électrique</strong> (<span id="count-schematics"></span>).</span>
     </label>
 
     <label class="option">
       <input type="radio" name="quiz-theme" value="complete">
-      <span><strong>Programme complet</strong> — un mélange de questions des trois thèmes (<span id="count-complete"></span>).</span>
+      <span><strong>Programme complet</strong> (<span id="count-complete"></span>).</span>
     </label>
   </fieldset>
 
@@ -389,16 +388,16 @@ const questions = [
 {
  theme:"foundations",
  q:"Quelle est l'unité de mesure de la tension électrique ?",
- o:["Le volt (V)","L'ampère (A)","L'ohm (Ω)","Le watt (W)"],
- a:[0],
+ o:["Le watt (W)","L'ampère (A)","L'ohm (Ω)","Le volt (V)"],
+ a:[3],
  e:"Le volt (V) est l'unité de mesure de la tension électrique."
 },
 
 {
  theme:"foundations",
  q:"Quelle est l'unité de mesure de l'intensité du courant électrique ?",
- o:["Le volt (V)","L'ampère (A)","L'ohm (Ω)","Le watt (W)"],
- a:[1],
+ o:["Le volt (V)","L'ohm (Ω)","L'ampère (A)","Le watt (W)"],
+ a:[2],
  e:"L'ampère (A) est l'unité de mesure de l'intensité électrique."
 },
 
@@ -406,12 +405,12 @@ const questions = [
  theme:"foundations",
  q:"Que représente la résistance électrique ?",
  o:[
-  "L'opposition au passage du courant électrique",
   "La quantité d'énergie consommée chaque seconde",
   "La différence de potentiel entre deux points",
-  "La quantité de courant qui circule dans un circuit"
+  "La quantité de courant qui circule dans un circuit",
+  "L'opposition au passage du courant électrique"
  ],
- a:[0],
+ a:[3],
  e:"La résistance s'oppose au passage du courant. Elle se mesure en ohms (Ω).",
  image:{
   src:"https://commons.wikimedia.org/wiki/Special:FilePath/Electronic_component_resistors.jpg",
@@ -453,9 +452,9 @@ const questions = [
   "Elle est identique en tout point du circuit.",
   "Elle est divisée entre chaque récepteur.",
   "Elle est toujours nulle après le premier récepteur.",
-  "Elle augmente après chaque récepteur."
+   "Elle augmente après chaque récepteur."
  ],
- a:[0],
+  a:[3],
  e:"Dans un circuit en série, le courant dispose d'un seul chemin : l'intensité est identique partout.",
  image:{
   src:"images/voyants-serie.jpg",
@@ -602,11 +601,11 @@ const questions = [
  q:"Quel est le rôle principal d'un contacteur moteur ?",
  o:[
   "Mesurer l'intensité du moteur.",
-  "Établir ou interrompre l'alimentation électrique d'un moteur.",
   "Mesurer la résistance d'isolement du moteur.",
+  "Établir ou interrompre l'alimentation électrique d'un moteur.",
   "Régler automatiquement la vitesse du moteur."
  ],
- a:[1],
+ a:[2],
  e:"Le contacteur moteur permet d'établir ou de couper à distance l'alimentation du moteur."
 },
 
@@ -617,9 +616,9 @@ const questions = [
   "Les contacts changent automatiquement d'état.",
   "Le moteur est obligatoirement détruit.",
   "La résistance de tous les contacts devient nulle.",
-  "La tension du réseau est systématiquement augmentée."
+   "La tension du réseau est systématiquement augmentée."
  ],
- a:[0],
+  a:[0],
  e:"La bobine crée un champ magnétique qui déplace l'armature et modifie l'état des contacts."
 },
 
@@ -657,10 +656,225 @@ const questions = [
 },
 
 {
+ theme:"apparatus",
+ q:"Quel est le nom de l'appareil représenté par ce symbole ?",
+ o:[
+  "Un relais thermique tripolaire.",
+  "Un contacteur tripolaire.",
+  "Un interrupteur-sectionneur.",
+  "Un transformateur triphasé."
+ ],
+ a:[0],
+ e:"Ce symbole représente un relais thermique tripolaire, utilisé notamment pour protéger un moteur contre les surcharges.",
+ image:{
+  src:"images/relais-thermique-tripolaire.jpg",
+  alt:"Symbole d'un relais thermique tripolaire",
+  caption:"Symbole d'un relais thermique tripolaire.",
+  credit:"Image fournie",
+  link:"images/relais-thermique-tripolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Contre quel défaut le relais thermique protège-t-il principalement le moteur ?",
+ o:[
+  "Les surcharges prolongées, lorsque le courant dépasse durablement le réglage du relais.",
+  "Les surtensions du réseau.",
+  "Les courts-circuits uniquement.",
+  "Les défauts d'isolement à la terre."
+ ],
+ a:[0],
+ e:"Le relais thermique protège le moteur contre les surcharges prolongées. Il ne remplace pas la protection contre les courts-circuits, qui doit être assurée par un appareil adapté.",
+ image:{
+  src:"images/relais-thermique-tripolaire.jpg",
+  alt:"Symbole d'un relais thermique tripolaire",
+  caption:"Symbole d'un relais thermique tripolaire.",
+  credit:"Image fournie",
+  link:"images/relais-thermique-tripolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Comment le relais thermique protège-t-il le moteur en cas de surcharge ?",
+ o:[
+  "Il augmente automatiquement la tension du moteur.",
+  "Il coupe directement les trois phases grâce à ses éléments chauffants.",
+  "Il ouvre le circuit de commande du contacteur, qui coupe alors l'alimentation du moteur.",
+  "Il ralentit le moteur sans interrompre son alimentation."
+ ],
+ a:[2],
+ e:"La surcharge échauffe les éléments thermiques du relais, qui déclenche et ouvre un contact dans le circuit de commande. Le contacteur retombe alors et coupe l'alimentation du moteur.",
+ image:{
+  src:"images/relais-thermique-tripolaire.jpg",
+  alt:"Symbole d'un relais thermique tripolaire",
+  caption:"Symbole d'un relais thermique tripolaire.",
+  credit:"Image fournie",
+  link:"images/relais-thermique-tripolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Quel est le principe de fonctionnement du déclencheur thermique d'un disjoncteur magnéto-thermique ?",
+ o:[
+  "Le courant de surcharge échauffe deux métaux qui se dilatent différemment; le bilame se déforme et déclenche la coupure après un certain délai.",
+  "Il mesure la tension du réseau et coupe si elle diminue.",
+  "Une bobine attire instantanément un noyau dès que le courant circule normalement.",
+  "Il refroidit le moteur lorsque celui-ci chauffe."
+ ],
+ a:[0],
+ e:"Le courant de surcharge échauffe le bilame. La dilatation différente de ses deux métaux le fait se déformer, ce qui déclenche la coupure avec un délai dépendant de l'importance de la surcharge.",
+ image:{
+  src:"images/disjoncteur-magnetothermique-unipolaire.jpg",
+  alt:"Symbole d'un disjoncteur magnéto-thermique unipolaire",
+  caption:"Symbole d'un disjoncteur magnéto-thermique unipolaire.",
+  credit:"Image fournie",
+  link:"images/disjoncteur-magnetothermique-unipolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Comment fonctionne le déclencheur magnétique lors d'un court-circuit ?",
+ o:[
+  "Le bilame se déforme lentement sous l'effet d'une faible surcharge.",
+  "Le fort courant dans la bobine crée un champ magnétique qui attire le noyau mobile et provoque le déclenchement rapide du disjoncteur.",
+  "Le noyau mesure la température du moteur et commande son refroidissement.",
+  "La bobine augmente la tension pour éviter la coupure."
+ ],
+ a:[1],
+ e:"Lors d'un court-circuit, le courant très élevé crée un champ magnétique intense dans la bobine. Celui-ci attire le noyau mobile et déclenche rapidement le mécanisme de coupure.",
+ image:{
+  src:"images/disjoncteur-magnetothermique-unipolaire.jpg",
+  alt:"Symbole d'un disjoncteur magnéto-thermique unipolaire",
+  caption:"Symbole d'un disjoncteur magnéto-thermique unipolaire.",
+  credit:"Image fournie",
+  link:"images/disjoncteur-magnetothermique-unipolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Quel appareil est représenté par ce symbole ?",
+ o:[
+  "Un disjoncteur différentiel unipolaire.",
+  "Un relais thermique tripolaire.",
+  "Un contacteur auxiliaire.",
+  "Un interrupteur-sectionneur tripolaire."
+ ],
+ a:[0],
+ e:"Le symbole représente un disjoncteur différentiel unipolaire.",
+ image:{
+  src:"images/disjoncteur-differentiel-unipolaire.jpg",
+  alt:"Symbole d'un disjoncteur différentiel unipolaire",
+  caption:"Symbole d'un disjoncteur différentiel unipolaire.",
+  credit:"Image fournie",
+  link:"images/disjoncteur-differentiel-unipolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Quelle protection sa fonction différentielle assure-t-elle principalement ?",
+ o:[
+  "Elle protège contre les fuites de courant vers la terre, qui peuvent provoquer un choc électrique en cas de contact indirect.",
+  "Elle protège uniquement contre les surcharges du moteur.",
+  "Elle empêche toute surtension du réseau.",
+  "Elle protège uniquement contre les courts-circuits entre phases."
+ ],
+ a:[0],
+ e:"La fonction différentielle détecte un courant de fuite vers la terre et provoque la coupure du circuit, réduisant notamment le risque lié à un contact indirect. Selon le modèle, le disjoncteur assure aussi des protections contre les surintensités.",
+ image:{
+  src:"images/disjoncteur-differentiel-unipolaire.jpg",
+  alt:"Symbole d'un disjoncteur différentiel unipolaire",
+  caption:"Symbole d'un disjoncteur différentiel unipolaire.",
+  credit:"Image fournie",
+  link:"images/disjoncteur-differentiel-unipolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Comment le dispositif différentiel détecte-t-il un contact indirect ?",
+ o:[
+  "Il mesure la température du conducteur de protection PE.",
+  "Il compare le courant qui part par la phase à celui qui revient par le neutre et déclenche si une différence révèle une fuite vers la terre.",
+  "Il vérifie la vitesse de rotation du moteur.",
+  "Il détecte uniquement une hausse de tension entre phase et neutre."
+ ],
+ a:[1],
+ e:"Lorsqu'un défaut d'isolement met une masse métallique sous tension, une partie du courant peut s'écouler vers la terre au lieu de revenir par le neutre. Le dispositif compare les courants de phase et de neutre et déclenche si leur différence dépasse son seuil de sensibilité.",
+ image:{
+  src:"images/disjoncteur-differentiel-unipolaire.jpg",
+  alt:"Symbole d'un disjoncteur différentiel unipolaire",
+  caption:"Symbole d'un disjoncteur différentiel unipolaire.",
+  credit:"Image fournie",
+  link:"images/disjoncteur-differentiel-unipolaire.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Quel appareil électrique est représenté par ce symbole ?",
+ o:["Un contacteur","Un voyant lumineux","Un transformateur","Un fusible"],
+ a:[3],
+ e:"Ce symbole représente un fusible, un dispositif de protection placé en série dans un circuit.",
+ image:{
+  src:"images/symbole-fusible.jpg",
+  alt:"Symbole électrique d'un fusible",
+  caption:"Symbole électrique du fusible.",
+  credit:"Image fournie",
+  link:"images/symbole-fusible.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Quel est le rôle d'un fusible dans un circuit électrique ?",
+ o:[
+  "Augmenter la tension pour alimenter les récepteurs.",
+  "Ouvrir le circuit en cas de surintensité afin de protéger les conducteurs et les appareils.",
+  "Maintenir le courant même si un conducteur est en surcharge.",
+  "Mesurer la résistance d'un appareil lorsqu'il est sous tension."
+ ],
+ a:[1],
+ e:"En cas de surintensité, le fusible fond et ouvre le circuit, protégeant ainsi les conducteurs et les appareils. On ne vérifie jamais un fusible en touchant un circuit sous tension.",
+ image:{
+  src:"images/symbole-fusible.jpg",
+  alt:"Symbole électrique d'un fusible",
+  caption:"Symbole du dispositif de protection contre les surintensités.",
+  credit:"Image fournie",
+  link:"images/symbole-fusible.jpg"
+ }
+},
+
+{
+ theme:"apparatus",
+ q:"Pour vérifier le fonctionnement d'un fusible avec un multimètre, quelle méthode est correcte ?",
+ o:[
+  "Toucher les bornes du fusible dans le circuit sous tension avec le multimètre en mode résistance.",
+  "Consigner le circuit et le mettre hors tension, puis retirer le fusible si nécessaire et mesurer sa continuité ou sa résistance.",
+  "Remplacer le multimètre par un conducteur et observer si le circuit fonctionne.",
+  "Mesurer la tension du circuit sans vérifier l'état du fusible."
+ ],
+ a:[1],
+ e:"La vérification se fait circuit consigné et hors tension, jamais en touchant un circuit sous tension. Retirer le fusible si nécessaire pour l'isoler. Une continuité ou une faible résistance indique un fusible fonctionnel; un circuit ouvert indique un fusible fondu.",
+ image:{
+  src:"images/symbole-fusible.jpg",
+  alt:"Symbole électrique d'un fusible à contrôler hors tension",
+  caption:"Le fusible se contrôle hors tension, circuit consigné.",
+  credit:"Image fournie",
+  link:"images/symbole-fusible.jpg"
+ }
+},
+
+{
  theme:"schematics",
  q:"Quelle tension secondaire le transformateur fournit-il au circuit de commande ?",
- o:["24 V","230 V","400 V","4 000 V"],
- a:[0],
+ o:["230 V","400 V","4 000 V","24 V"],
+ a:[3],
  e:"Le schéma indique une alimentation primaire de 400 V et une tension secondaire de 24 V pour le circuit de commande.",
  image:{
   src:"images/demarrage-moteur-1-sens.jpg",
@@ -721,6 +935,251 @@ const questions = [
   src:"images/demarrage-moteur-1-sens.jpg",
   alt:"Schéma de commande montrant le contact KM1 en dérivation du bouton S3",
   caption:"Le contact auxiliaire KM1 est représenté en parallèle du bouton S3.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-1-sens.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel est le nom des appareils dont le symbole est entouré en vert ?",
+ o:[
+  "Un voyant lumineux.",
+  "Un contacteur auxiliaire.",
+  "Un transformateur de commande.",
+  "Disjoncteur magnéto-thermique."
+ ],
+ a:[3],
+ e:"Les symboles entourés représentent des disjoncteurs magnéto-thermiques, utilisés pour protéger les circuits contre les surintensités.",
+ image:{
+  src:"images/demarrage-moteur-disjoncteurs.jpg",
+  alt:"Schéma de démarrage moteur avec trois appareils de protection entourés en vert",
+  caption:"Les appareils à identifier sont entourés en vert; celui du départ moteur est à gauche.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-disjoncteurs.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quelle lettre repère peut-on utiliser pour identifier les appareils entourés sur ce schéma ?",
+ o:["Q (par exemple Q1, Q2 et Q3)","KM","S","H"],
+ a:[0],
+ e:"La lettre repère Q désigne ici ces appareils. On peut les distinguer par exemple avec les repères Q1, Q2 et Q3.",
+ image:{
+  src:"images/demarrage-moteur-disjoncteurs.jpg",
+  alt:"Schéma de démarrage moteur montrant les appareils de protection entourés en vert",
+  caption:"Les appareils de coupure et de protection sont entourés en vert.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-disjoncteurs.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Peut-on conclure que les trois appareils entourés sont tous des disjoncteurs magnétothermiques ?",
+ o:[
+  "Oui, ce sont juste des symboles différents pour la même fonction.",
+  "Non, le schéma seul ne confirme pas le type de déclencheur de chacun; il faut consulter leur référence ou la nomenclature.",
+  "Oui, car ils protègent tous uniquement contre les défauts différentiels.",
+  "Non, ce sont tous des contacteurs de moteur."
+ ],
+ a:[0],
+ e:"Les trois appareils sont des disjoncteurs magnétothermiques. Leurs symboles diffèrent selon leur emplacement et le nombre de pôles, mais ils assurent la même fonction de protection contre les surintensités.",
+ image:{
+  src:"images/demarrage-moteur-disjoncteurs.jpg",
+  alt:"Schéma de démarrage moteur avec trois appareils de protection entourés en vert",
+  caption:"Les symboles diffèrent selon l'emplacement des appareils et le nombre de pôles représentés.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-disjoncteurs.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel appareil est représenté par le symbole entouré en vert ?",
+ o:[
+  "Un interrupteur-sectionneur tripolaire.",
+  "Un contacteur moteur.",
+  "Un fusible.",
+  "Un transformateur."
+ ],
+ a:[0],
+ e:"Le symbole représente un interrupteur-sectionneur tripolaire qui permet de couper ou rétablir simultanément les trois phases.",
+ image:{
+  src:"images/demarrage-moteur-q0.jpg",
+  alt:"Schéma de démarrage moteur avec l'interrupteur-sectionneur Q0 entouré en vert",
+  caption:"L'interrupteur-sectionneur Q0 est entouré en vert.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-q0.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel est le rôle principal de cet appareil dans le schéma ?",
+ o:[
+  "Mesurer l'intensité du moteur.",
+  "Protéger à lui seul le moteur contre les surcharges.",
+  "Isoler ou rétablir l'alimentation générale des trois phases.",
+  "Transformer le 400 V en 24 V."
+ ],
+ a:[2],
+ e:"Cet interrupteur-sectionneur permet de couper ou de rétablir l'alimentation générale des trois phases. La protection du moteur contre les surcharges est assurée par d'autres appareils.",
+ image:{
+  src:"images/demarrage-moteur-q0.jpg",
+  alt:"Schéma de démarrage moteur avec l'interrupteur-sectionneur Q0 entouré en vert",
+  caption:"L'interrupteur-sectionneur Q0 est entouré en vert.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-q0.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quelles lignes cet appareil permet-il de couper simultanément ?",
+ o:[
+  "Le conducteur de protection PE uniquement.",
+  "Seulement L1.",
+  "Les trois voyants H1, H2 et H3.",
+  "L1, L2 et L3."
+ ],
+ a:[3],
+ e:"Ses trois pôles sont reliés mécaniquement : l'appareil coupe ou rétablit ensemble les trois phases L1, L2 et L3.",
+ image:{
+  src:"images/demarrage-moteur-q0.jpg",
+  alt:"Schéma de démarrage moteur avec l'interrupteur-sectionneur Q0 entouré en vert",
+  caption:"L'interrupteur-sectionneur Q0 est entouré en vert.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-q0.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quelle lettre repère doit être utilisée pour le symbole entouré en vert ?",
+ o:["KM","Q (repère Q0)","S","H"],
+ a:[1],
+ e:"La lettre repère Q désigne l'interrupteur-sectionneur. Dans ce schéma, son repère complet est Q0.",
+ image:{
+  src:"images/demarrage-moteur-q0.jpg",
+  alt:"Schéma de démarrage moteur avec l'interrupteur-sectionneur Q0 entouré en vert",
+  caption:"L'interrupteur-sectionneur Q0 est entouré en vert.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-q0.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel repère désigne les éléments entourés en vert sur le schéma ?",
+ o:["Q0","KM1","S3","H1"],
+ a:[1],
+ e:"Les éléments entourés sont les contacts principaux, les contacts auxiliaires et la bobine du contacteur repéré KM1.",
+ image:{
+  src:"images/demarrage-moteur-km1.jpg",
+  alt:"Schéma de démarrage moteur avec les différents éléments du contacteur KM1 entourés en vert",
+  caption:"Les éléments entourés en vert appartiennent au contacteur KM1.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-km1.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel est le rôle du contacteur KM1 dans ce montage ?",
+ o:[
+  "Mesurer l'intensité du moteur.",
+  "Protéger seul le moteur contre toutes les surcharges.",
+  "Commander à distance l'alimentation du moteur grâce à sa bobine et à ses contacts.",
+  "Transformer le 400 V en 24 V."
+ ],
+ a:[2],
+ e:"La bobine KM1 commande les contacts principaux qui établissent ou coupent l'alimentation du moteur; les contacts auxiliaires participent au circuit de commande ou de signalisation.",
+ image:{
+  src:"images/demarrage-moteur-km1.jpg",
+  alt:"Schéma de démarrage moteur avec les différents éléments du contacteur KM1 entourés en vert",
+  caption:"Les éléments entourés en vert appartiennent au contacteur KM1.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-km1.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Pourquoi les éléments entourés portent-ils tous le même repère KM1 malgré leurs symboles différents ?",
+ o:[
+  "Ils appartiennent au même contacteur : la bobine KM1 commande l'ouverture ou la fermeture de ses différents contacts.",
+  "Ils sont tous des fusibles identiques.",
+  "Ils sont branchés en série dans le moteur.",
+  "Ils représentent quatre moteurs distincts."
+ ],
+ a:[0],
+ e:"Un même contacteur est représenté à plusieurs endroits du schéma : sa bobine, ses contacts principaux et ses contacts auxiliaires portent le repère commun KM1.",
+ image:{
+  src:"images/demarrage-moteur-km1.jpg",
+  alt:"Schéma de démarrage moteur avec la bobine et les contacts du contacteur KM1 entourés en vert",
+  caption:"La bobine et les contacts associés portent le repère commun KM1.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-km1.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"À quoi servent les voyants H1 et H2 dans ce schéma électrique ?",
+ o:[
+  "H1 et H2 indiquent le sens de rotation du moteur.",
+  "Ils signalent une surcharge du moteur.",
+  "H1 indique que KM1 est au repos et H2 qu'il est alimenté.",
+  "H1 s'allume lorsque KM1 est alimenté et H2 lorsqu'il est au repos."
+ ],
+ a:[3],
+ e:"H1 est commandé par un contact normalement ouvert de KM1 : il s'allume lorsque la bobine est alimentée. H2 est commandé par un contact normalement fermé : il s'allume lorsque KM1 est au repos.",
+ image:{
+  src:"images/demarrage-moteur-1-sens.jpg",
+  alt:"Schéma de commande avec les voyants H1 et H2 associés aux contacts auxiliaires KM1",
+  caption:"Les voyants H1 et H2 indiquent l'état du contacteur KM1.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-1-sens.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Quel est le rôle du voyant H3 dans ce schéma ?",
+ o:[
+  "Signaler que le moteur tourne dans le bon sens.",
+  "Indiquer que le contacteur KM1 est alimenté.",
+  "Signaler la présence de la tension 24 V dans le circuit de commande.",
+  "Avertir que le moteur est en surcharge."
+ ],
+ a:[2],
+ e:"H3 est branché directement sur l'alimentation du circuit de commande. Il indique la présence de la tension de commande 24 V, indépendamment de l'état du contacteur KM1.",
+ image:{
+  src:"images/demarrage-moteur-1-sens.jpg",
+  alt:"Schéma de commande montrant le voyant H3 raccordé directement à l'alimentation",
+  caption:"Le voyant H3 indique la présence de la tension dans le circuit de commande.",
+  credit:"Image fournie",
+  link:"images/demarrage-moteur-1-sens.jpg"
+ }
+},
+
+{
+ theme:"schematics",
+ q:"Que faudrait-il ajouter ou modifier pour faire tourner ce même moteur dans les deux sens de rotation ?",
+ o:[
+  "Remplacer le conducteur de protection PE par un conducteur de phase.",
+  "Ajouter un voyant supplémentaire dans le circuit de commande.",
+  "Augmenter la tension d'alimentation du moteur.",
+  "Ajouter un second contacteur permettant de permuter deux phases, avec un interverrouillage empêchant les deux contacteurs de coller en même temps."
+ ],
+ a:[3],
+ e:"Pour inverser le sens de rotation d'un moteur triphasé, on permute deux phases de son alimentation. Un démarreur inverseur utilise deux contacteurs interverrouillés afin d'empêcher leur fermeture simultanée. Le moteur doit être arrêté avant la commande du sens opposé.",
+ image:{
+  src:"images/demarrage-moteur-1-sens.jpg",
+  alt:"Schéma de démarrage d'un moteur triphasé dans un seul sens de rotation",
+  caption:"Le schéma montre le démarrage dans un seul sens; un second contacteur interverrouillé permettrait l'inversion.",
   credit:"Image fournie",
   link:"images/demarrage-moteur-1-sens.jpg"
  }
@@ -900,7 +1359,7 @@ const diagrams = {
   </svg>`
 };
 const themeLabels = {
-  basics:"Connaissances de bases",
+  basics:"Connaissances de base",
   apparatus:"Appareillages électriques",
   schematics:"Lecture de schéma électrique",
   complete:"Programme complet"
@@ -925,7 +1384,9 @@ function shuffleQuestions(list) {
 
 function getQuestionsForTheme(theme) {
   if (theme === "basics") {
-    return questions;
+    return shuffleQuestions(
+      questions.filter(q => q.theme === "foundations")
+    ).slice(0, 10);
   }
 
   if (theme === "complete") {
@@ -943,12 +1404,14 @@ function getQuestionsForTheme(theme) {
     return [];
   }
 
-  return questions.filter(q => q.theme === questionTheme);
+  return shuffleQuestions(
+    questions.filter(q => q.theme === questionTheme)
+  ).slice(0, 10);
 }
 
 function updateThemeCounts() {
   const themeQuestions = {
-    basics:questions,
+    basics:questions.filter(q => q.theme === "foundations"),
     apparatus:questions.filter(q => q.theme === "apparatus"),
     schematics:questions.filter(q => q.theme === "schematics"),
     complete:questions.filter(q => topicThemes.includes(q.theme))
@@ -971,15 +1434,6 @@ function updateThemeCounts() {
       (input.value === "complete" && !completeReady);
   });
 
-  const schematicCount = themeQuestions.schematics.length;
-  document.getElementById("theme-notice").textContent =
-    "Lecture de schéma électrique : " + schematicCount +
-    " question" + (schematicCount === 1 ? "" : "s") +
-    " clairement identifiée" + (schematicCount === 1 ? "" : "s") +
-    " dans la banque actuelle. Aucun contenu n'est inventé." +
-    (completeReady
-      ? ""
-      : " Le programme complet sera disponible lorsque chaque thème aura des questions.");
 }
 
 function renderIllustration(q) {
@@ -999,28 +1453,14 @@ function renderIllustration(q) {
       img.alt = "Image indisponible : " + q.image.alt;
     };
 
-    const caption = document.createElement("figcaption");
-    caption.textContent = q.image.caption + " ";
+    fig.append(img);
 
-    const link = document.createElement("a");
-    link.href = q.image.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Source : " + q.image.credit;
-
-    caption.append(link);
-    fig.append(img, caption);
     box.append(fig);
 
   } else if (q.diagram) {
     const fig = document.createElement("figure");
     fig.className = "illustration";
     fig.innerHTML = diagrams[q.diagram];
-
-    const caption = document.createElement("figcaption");
-    caption.textContent = "Schéma électrique – Observez les différents composants.";
-
-    fig.append(caption);
     box.append(fig);
   }
 }
